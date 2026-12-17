@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refdi Heryansyah — refdy.thedev.id</title>
+<meta name="description" content="Halaman pribadi Refdi Heryansyah (@refdy) — developer. refdy.thedev.id">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236c8cff'/%3E%3Ctext x='50' y='68' font-size='54' font-family='system-ui' font-weight='700' text-anchor='middle' fill='%230b0d12'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0d12;
+    --bg-soft:#11151d;
+    --line:rgba(255,255,255,.09);
+    --txt:#e8ebf2;
+    --dim:#9aa3b4;
+    --acc:#6c8cff;
+    --acc2:#43e0b0;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--txt);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-20% -10% auto -10%;
+    height:70vh;
+    background:
+      radial-gradient(45% 55% at 20% 0%, rgba(108,140,255,.28), transparent 70%),
+      radial-gradient(40% 50% at 85% 10%, rgba(67,224,176,.16), transparent 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:720px;
+    margin:0 auto;
+    padding:clamp(28px,7vw,64px) 22px 34px;
+    flex:1;
+  }
+  .top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:clamp(30px,7vw,54px);
+    font-size:13px;
+    color:var(--dim);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-weight:600;
+    color:var(--txt);
+    letter-spacing:.2px;
+  }
+  .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--acc2);
+    box-shadow:0 0 0 4px rgba(67,224,176,.14);
+  }
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .dom{font-size:12.5px;color:var(--dim)}
+
+  .avatar{
+    width:64px;height:64px;border-radius:18px;
+    display:grid;place-items:center;
+    font-size:27px;font-weight:700;
+    color:#0b0d12;
+    background:linear-gradient(140deg,var(--acc),var(--acc2));
+    margin-bottom:20px;
+    box-shadow:0 10px 30px -12px rgba(108,140,255,.7);
+  }
+  h1{
+    font-size:clamp(29px,8.4vw,44px);
+    line-height:1.12;
+    margin:0 0 12px;
+    letter-spacing:-.02em;
+    font-weight:700;
+  }
+  .handle{color:var(--acc);text-decoration:none}
+  .handle:hover{text-decoration:underline}
+  .lead{
+    margin:0 0 26px;
+    color:var(--dim);
+    font-size:clamp(15px,4.2vw,17px);
+    max-width:52ch;
+  }
+  .lead strong{color:var(--txt);font-weight:600}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+  .tag{
+    font-size:12px;
+    padding:5px 11px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    color:var(--dim);
+    background:rgba(255,255,255,.02);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+    margin-bottom:28px;
+  }
+  @media(min-width:600px){ .grid{grid-template-columns:1fr 1fr} }
+  .card{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px 17px;
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    transition:transform .18s ease, border-color .18s ease, background .18s ease;
+  }
+  .card:active{transform:scale(.985)}
+  @media(hover:hover){
+    .card:hover{transform:translateY(-2px);border-color:rgba(108,140,255,.55);background:linear-gradient(180deg,rgba(108,140,255,.09),rgba(255,255,255,.012))}
+    .card:hover .arw{transform:translateX(3px);color:var(--acc)}
+  }
+  .card .lbl{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+    margin-bottom:6px;
+  }
+  .arw{transition:transform .18s ease,color .18s ease}
+  .card h2{margin:0 0 4px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13.5px;color:var(--dim)}
+
+  .facts{
+    border-top:1px solid var(--line);
+    padding-top:18px;
+    display:grid;
+    gap:10px;
+    font-size:13.5px;
+    color:var(--dim);
+  }
+  .facts div{display:flex;gap:10px;align-items:baseline}
+  .facts b{color:var(--txt);font-weight:600;min-width:98px;display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+  footer{
+    position:relative;z-index:1;
+    border-top:1px solid var(--line);
+    padding:18px 22px calc(22px + env(safe-area-inset-bottom));
+    text-align:center;
+    font-size:12.5px;
+    color:var(--dim);
+  }
+  footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.16)}
+  footer a:hover{color:var(--txt)}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <span class="brand"><span class="dot" aria-hidden="true"></span>refdy</span>
+      <span class="dom mono">refdy.thedev.id</span>
+    </div>
+
+    <div class="avatar" aria-hidden="true">R</div>
+    <h1>Refdi Heryansyah<br><a class="handle mono" href="https://github.com/refdy">@refdy</a></h1>
+    <p class="lead">Developer. Membangun hal-hal kecil yang berguna di web, dari <strong>aplikasi PWA</strong> sampai alat bantu harian.</p>
+
+    <div class="tags">
+      <span class="tag">Web</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">PHP</span>
+      <span class="tag">PWA</span>
+      <span class="tag">Open source</span>
+    </div>
+
+    <div class="grid">
+      <a class="card" href="https://github.com/refdy">
+        <span class="lbl">Kode <span class="arw" aria-hidden="true">→</span></span>
+        <h2>GitHub</h2>
+        <p>Repositori dan proyek terbuka.</p>
+      </a>
+      <a class="card" href="https://amanah-kas-web-pwa.vercel.app">
+        <span class="lbl">Proyek <span class="arw" aria-hidden="true">→</span></span>
+        <h2>Amanah Kas</h2>
+        <p>Aplikasi pencatatan kas berbasis PWA.</p>
+      </a>
+    </div>
+
+    <div class="facts">
+      <div><b>Domain</b><span>refdy.thedev.id</span></div>
+      <div><b>Status</b><span>Terbuka untuk kolaborasi</span></div>
+      <div><b>Kontak</b><span>lewat GitHub</span></div>
+    </div>
+  </main>
+
+  <footer>
+    <span class="mono">refdy.thedev.id</span> · subdomain gratis dari
+    <a href="https://thedev.id">thedev.id</a>
+  </footer>
+</body>
+</html>
